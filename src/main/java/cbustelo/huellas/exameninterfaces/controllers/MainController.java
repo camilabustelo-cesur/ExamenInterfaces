@@ -7,6 +7,8 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -16,6 +18,7 @@ import javafx.scene.control.TextField;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class MainController {
 
@@ -89,6 +92,30 @@ public class MainController {
 
     @FXML
     public void onDelete(ActionEvent actionEvent) {
+        Mascota seleccionada = table.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            Alert aviso = crearAlerta(Alert.AlertType.WARNING, "Selecciona una mascota de la tabla");
+            aviso.showAndWait();
+            return;
+        }
+
+        Alert confirmacion = crearAlerta(Alert.AlertType.CONFIRMATION,
+                "¿Seguro que deseas eliminar a " + seleccionada.getNombre() + "?");
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            mascotaDAO.deleteById(seleccionada.getId());
+            actualizarTabla();
+        }
+    }
+
+    private Alert crearAlerta(Alert.AlertType tipo, String mensaje) {
+        Alert alerta = new Alert(tipo);
+        alerta.initOwner(table.getScene().getWindow());
+        alerta.setTitle("Eliminar mascota");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.getDialogPane().getStylesheets().addAll(table.getScene().getRoot().getStylesheets());
+        return alerta;
     }
 
     @FXML
