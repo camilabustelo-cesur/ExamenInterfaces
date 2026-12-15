@@ -91,6 +91,7 @@ public class DetailsController {
 
     @FXML
     public void onNuevaVisita(ActionEvent actionEvent) {
+        SceneNavigator.navigateToInjection("visit_view.fxml", "Nueva visita");
     }
 
     @FXML
