@@ -1,0 +1,74 @@
+package cbustelo.huellas.exameninterfaces.controllers;
+
+import cbustelo.huellas.exameninterfaces.data.MascotaDAO;
+import cbustelo.huellas.exameninterfaces.models.Especie;
+import cbustelo.huellas.exameninterfaces.models.Mascota;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
+import java.time.LocalDate;
+
+public class MainController {
+
+    @FXML
+    private TableColumn<Mascota, Especie> cEspecie;
+    @FXML
+    private TableColumn<Mascota, String> cDueno;
+    @FXML
+    private ChoiceBox<Especie> cbFiltrarEspecie;
+    @FXML
+    private Label txtTotalFacturado;
+    @FXML
+    private TextField tfbuscarNombre;
+    @FXML
+    private TableView<Mascota> table;
+    @FXML
+    private TableColumn<Mascota, String> cNombre;
+    @FXML
+    private Label txtTotalEspecies;
+
+    private final MascotaDAO mascotaDAO = new MascotaDAO();
+
+    @FXML
+    private void initialize() {
+        cNombre.setCellValueFactory((row) -> new SimpleStringProperty(row.getValue().getNombre()));
+        cEspecie.setCellValueFactory((row) -> new SimpleObjectProperty<>(row.getValue().getEspecie()));
+        cDueno.setCellValueFactory((row) -> new SimpleStringProperty(row.getValue().getNombreDueno()));
+
+        cargarDatosEjemplo();
+        actualizarTabla();
+    }
+
+    private void actualizarTabla() {
+        table.getItems().setAll(mascotaDAO.findAll());
+    }
+
+    private void cargarDatosEjemplo() {
+        mascotaDAO.save(new Mascota(null, "Luna", Especie.PERRO, LocalDate.of(2020, 5, 14), "Ana García", "600000001"));
+        mascotaDAO.save(new Mascota(null, "Michi", Especie.GATO, LocalDate.of(2021, 9, 2), "Luis Romero", "600000002"));
+        mascotaDAO.save(new Mascota(null, "Copo", Especie.CONEJO, LocalDate.of(2023, 3, 21), "Eva Martín", "600000003"));
+        mascotaDAO.save(new Mascota(null, "Kiwi", Especie.PAJARO, LocalDate.of(2024, 1, 10), "Carlos Vega", "600000004"));
+        mascotaDAO.save(new Mascota(null, "Rocky", Especie.PERRO, LocalDate.of(2018, 11, 30), "Marta Ruiz", "600000005"));
+        mascotaDAO.save(new Mascota(null, "Nala", Especie.GATO, LocalDate.of(2022, 7, 8), "Ana García", "600000001"));
+        mascotaDAO.save(new Mascota(null, "Tuga", Especie.OTRO, LocalDate.of(2015, 4, 17), "Pablo Sanz", "600000006"));
+    }
+
+    @FXML
+    public void onDelete(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void onNewRegister(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void onDetails(ActionEvent actionEvent) {
+    }
+}

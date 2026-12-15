@@ -1,0 +1,253 @@
+/* ==========================================================
+   Clínica Huellas - Hoja de estilos de la aplicación
+
+   Verde   #2e7d6b  cabeceras y botones principales
+   Naranja #f28c28  acciones destacadas y elementos seleccionados
+   Textos en grises sobre fondo blanco
+   Títulos 22pt negrita | Subtítulos 16pt | Texto 14pt
+   Logo: máximo 64px de alto (fitHeight del ImageView en el FXML)
+
+   Clases: header, title, subtitle, text-secondary, toolbar-box,
+           actions, button-accent, button-secondary
+   ========================================================== */
+
+.root {
+    -color-primario: #2e7d6b;
+    -color-primario-oscuro: #256657;
+    -color-destacado: #f28c28;
+    -color-destacado-oscuro: #e07b16;
+
+    -color-fondo: #ffffff;
+    -color-fondo-suave: #f5f5f5;
+    -color-borde: #bdbdbd;
+
+    -color-texto: #333333;
+    -color-texto-secundario: #616161;
+    /* El naranja lleva texto oscuro: con blanco no hay contraste suficiente */
+    -color-texto-sobre-destacado: #212121;
+
+    /* Variables propias de JavaFX */
+    -fx-background: -color-fondo;
+    -fx-accent: -color-destacado;
+    -fx-focus-color: -color-primario;
+    -fx-faint-focus-color: transparent;
+
+    -fx-background-color: -color-fondo;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14pt;
+}
+
+/* ---------- Textos ---------- */
+
+.label {
+    -fx-text-fill: -color-texto;
+}
+
+.title {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-font-size: 16pt;
+}
+
+.text-secondary {
+    -fx-text-fill: -color-texto-secundario;
+}
+
+/* ---------- Contenedores ---------- */
+
+.header {
+    -fx-background-color: -color-primario;
+    -fx-padding: 10px 16px;
+    -fx-hgap: 16px;
+}
+
+.header .label {
+    -fx-text-fill: white;
+}
+
+/* Barra de búsqueda y filtros */
+.toolbar-box {
+    -fx-padding: 12px 16px;
+    -fx-hgap: 10px;
+    -fx-vgap: 8px;
+}
+
+/* Barra de botones */
+.actions {
+    -fx-padding: 12px 16px;
+    -fx-hgap: 16px;
+    -fx-vgap: 8px;
+}
+
+/* ---------- Botones ---------- */
+
+/* Botón principal: es el estilo por defecto */
+.button {
+    -fx-background-color: -color-primario;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-text-fill: white;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.button:armed {
+    -fx-background-color: -color-primario-oscuro;
+}
+
+.button:focused {
+    -fx-border-color: -color-texto;
+}
+
+/* Acción destacada */
+.button-accent {
+    -fx-background-color: -color-destacado;
+    -fx-text-fill: -color-texto-sobre-destacado;
+}
+
+.button-accent:hover,
+.button-accent:armed {
+    -fx-background-color: -color-destacado-oscuro;
+}
+
+/* Acción secundaria: cancelar, volver... */
+.button-secondary {
+    -fx-background-color: -color-fondo;
+    -fx-border-color: -color-primario;
+    -fx-text-fill: -color-primario;
+}
+
+.button-secondary:hover,
+.button-secondary:armed {
+    -fx-background-color: -color-fondo-suave;
+}
+
+/* ---------- Formularios ---------- */
+
+.text-field,
+.text-area,
+.choice-box,
+.combo-box,
+.date-picker {
+    -fx-background-color: -color-fondo;
+    -fx-background-radius: 6px;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6px;
+}
+
+.text-field,
+.text-area {
+    -fx-text-fill: -color-texto;
+    -fx-prompt-text-fill: -color-texto-secundario;
+    -fx-highlight-fill: -color-destacado;
+    -fx-highlight-text-fill: -color-texto-sobre-destacado;
+}
+
+.text-field:focused,
+.text-area:focused,
+.choice-box:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: -color-primario;
+}
+
+/* El DatePicker y el ComboBox editable ya tienen su propio borde */
+.combo-box-base > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Tablas ---------- */
+
+.table-view {
+    -fx-background-color: -color-fondo;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-borde;
+    -fx-padding: 0;
+}
+
+.table-view .column-header,
+.table-view .column-header-background,
+.table-view .filler {
+    -fx-background-color: -color-primario;
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: white;
+}
+
+.table-row-cell {
+    -fx-background-color: -color-fondo;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -color-fondo-suave;
+}
+
+.table-cell {
+    -fx-text-fill: -color-texto;
+    -fx-border-color: transparent;
+}
+
+/* ---------- Elementos seleccionados ---------- */
+
+.table-row-cell:filled:selected,
+.list-cell:filled:selected {
+    -fx-background-color: -color-destacado;
+}
+
+.table-row-cell:filled:selected .table-cell,
+.list-cell:filled:selected {
+    -fx-text-fill: -color-texto-sobre-destacado;
+}
+
+/* El valor elegido en un ComboBox cerrado no se pinta de naranja */
+.combo-box > .list-cell,
+.combo-box > .list-cell:filled:selected {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-texto;
+}
+
+/* ---------- Menús desplegables ---------- */
+
+.context-menu {
+    -fx-background-color: -color-fondo;
+    -fx-border-color: -color-borde;
+}
+
+.menu-item:focused {
+    -fx-background-color: -color-destacado;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: -color-texto-sobre-destacado;
+}
+
+/* ---------- Diálogos ---------- */
+
+.dialog-pane {
+    -fx-background-color: -color-fondo;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -color-primario;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 16pt;
+}
