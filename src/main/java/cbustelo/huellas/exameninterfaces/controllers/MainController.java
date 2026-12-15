@@ -14,15 +14,19 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainController {
+
+    private static final String TODAS = "TODAS";
 
     @FXML
     private TableColumn<Mascota, Especie> cEspecie;
     @FXML
     private TableColumn<Mascota, String> cDueno;
     @FXML
-    private ChoiceBox<Especie> cbFiltrarEspecie;
+    private ChoiceBox<String> cbFiltrarEspecie;
     @FXML
     private Label txtTotalFacturado;
     @FXML
@@ -42,12 +46,35 @@ public class MainController {
         cEspecie.setCellValueFactory((row) -> new SimpleObjectProperty<>(row.getValue().getEspecie()));
         cDueno.setCellValueFactory((row) -> new SimpleStringProperty(row.getValue().getNombreDueno()));
 
+        cargarEspecies();
         cargarDatosEjemplo();
         actualizarTabla();
+
+        tfbuscarNombre.textProperty().addListener((observable, anterior, nuevo) -> actualizarTabla());
+        cbFiltrarEspecie.setOnAction((event) -> actualizarTabla());
+    }
+
+    private void cargarEspecies() {
+        cbFiltrarEspecie.getItems().add(TODAS);
+        for (Especie especie : Especie.values()) {
+            cbFiltrarEspecie.getItems().add(especie.name());
+        }
+        cbFiltrarEspecie.setValue(TODAS);
     }
 
     private void actualizarTabla() {
-        table.getItems().setAll(mascotaDAO.findAll());
+        String nombre = tfbuscarNombre.getText().trim().toLowerCase();
+        String especie = cbFiltrarEspecie.getValue();
+
+        List<Mascota> coincidencias = new ArrayList<>();
+        for (Mascota mascota : mascotaDAO.findAll()) {
+            boolean coincideNombre = mascota.getNombre().toLowerCase().contains(nombre);
+            boolean coincideEspecie = especie.equals(TODAS) || mascota.getEspecie().name().equals(especie);
+            if (coincideNombre && coincideEspecie) {
+                coincidencias.add(mascota);
+            }
+        }
+        table.getItems().setAll(coincidencias);
     }
 
     private void cargarDatosEjemplo() {
