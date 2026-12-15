@@ -1,5 +1,6 @@
 package cbustelo.huellas.exameninterfaces.controllers;
 
+import cbustelo.huellas.exameninterfaces.common.AppContext;
 import cbustelo.huellas.exameninterfaces.common.SceneNavigator;
 import cbustelo.huellas.exameninterfaces.data.MascotaDAO;
 import cbustelo.huellas.exameninterfaces.data.VisitaDAO;
@@ -121,12 +122,12 @@ public class MainController {
     public void onDelete(ActionEvent actionEvent) {
         Mascota seleccionada = table.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
-            Alert aviso = crearAlerta(Alert.AlertType.WARNING, "Selecciona una mascota de la tabla");
+            Alert aviso = crearAlerta(Alert.AlertType.WARNING, "Eliminar mascota", "Selecciona una mascota de la tabla");
             aviso.showAndWait();
             return;
         }
 
-        Alert confirmacion = crearAlerta(Alert.AlertType.CONFIRMATION,
+        Alert confirmacion = crearAlerta(Alert.AlertType.CONFIRMATION, "Eliminar mascota",
                 "¿Seguro que deseas eliminar a " + seleccionada.getNombre() + "?");
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
@@ -136,10 +137,10 @@ public class MainController {
         }
     }
 
-    private Alert crearAlerta(Alert.AlertType tipo, String mensaje) {
+    private Alert crearAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.initOwner(table.getScene().getWindow());
-        alerta.setTitle("Eliminar mascota");
+        alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.getDialogPane().getStylesheets().addAll(table.getScene().getRoot().getStylesheets());
@@ -153,5 +154,14 @@ public class MainController {
 
     @FXML
     public void onDetails(ActionEvent actionEvent) {
+        Mascota seleccionada = table.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            Alert aviso = crearAlerta(Alert.AlertType.WARNING, "Detalles de mascota", "Selecciona una mascota de la tabla");
+            aviso.showAndWait();
+            return;
+        }
+
+        AppContext.getInstance().put("mascota", seleccionada);
+        SceneNavigator.navigateToInjection("details_view.fxml", "Detalles de mascota");
     }
 }

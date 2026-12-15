@@ -1,6 +1,7 @@
 package cbustelo.huellas.exameninterfaces.common;
 
 import cbustelo.huellas.exameninterfaces.HelloApplication;
+import cbustelo.huellas.exameninterfaces.controllers.DetailsController;
 import cbustelo.huellas.exameninterfaces.controllers.MainController;
 import cbustelo.huellas.exameninterfaces.controllers.RegisterController;
 import cbustelo.huellas.exameninterfaces.data.MascotaDAO;
@@ -36,6 +37,7 @@ public class SceneNavigator {
             switch (fxml) {
                 case "main_view.fxml":     return new MainController(mascotaDAO, visitaDAO);
                 case "register_view.fxml": return new RegisterController(mascotaDAO);
+                case "details_view.fxml":  return new DetailsController();
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });
