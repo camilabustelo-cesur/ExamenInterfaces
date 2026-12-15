@@ -62,12 +62,21 @@
       </VBox>
    </center>
    <bottom>
-      <FlowPane alignment="CENTER" hgap="20.0" prefHeight="44.0" prefWidth="594.0" styleClass="actions" BorderPane.alignment="CENTER">
+      <VBox BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#onNewRegister" styleClass="button-accent" text="Nueva mascota" />
-            <Button mnemonicParsing="false" onAction="#onDetails" styleClass="button-secondary" text="Detalles de mascota" />
-            <Button mnemonicParsing="false" onAction="#onDelete" text="Eliminar mascota" />
+            <FlowPane alignment="CENTER" hgap="20.0" prefHeight="44.0" prefWidth="594.0" styleClass="actions">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onNewRegister" styleClass="button-accent" text="Nueva mascota" />
+                  <Button mnemonicParsing="false" onAction="#onDetails" styleClass="button-secondary" text="Detalles de mascota" />
+                  <Button mnemonicParsing="false" onAction="#onDelete" text="Eliminar mascota" />
+               </children>
+            </FlowPane>
+            <Label styleClass="text-secondary" text="Camila Bustelo Canobra">
+               <VBox.margin>
+                  <Insets bottom="8.0" left="16.0" right="16.0" />
+               </VBox.margin>
+            </Label>
          </children>
-      </FlowPane>
+      </VBox>
    </bottom>
 </BorderPane>

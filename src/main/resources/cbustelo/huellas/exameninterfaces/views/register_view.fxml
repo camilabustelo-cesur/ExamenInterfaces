@@ -57,11 +57,20 @@
       </VBox>
    </center>
    <bottom>
-      <FlowPane alignment="CENTER" hgap="20.0" prefHeight="44.0" prefWidth="594.0" styleClass="actions" BorderPane.alignment="CENTER">
+      <VBox BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#onSave" styleClass="button-accent" text="Guardar mascota" />
-            <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="Cancelar" />
+            <FlowPane alignment="CENTER" hgap="20.0" prefHeight="44.0" prefWidth="594.0" styleClass="actions">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onSave" styleClass="button-accent" text="Guardar mascota" />
+                  <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="Cancelar" />
+               </children>
+            </FlowPane>
+            <Label styleClass="text-secondary" text="Camila Bustelo Canobra">
+               <VBox.margin>
+                  <Insets bottom="8.0" left="16.0" right="16.0" />
+               </VBox.margin>
+            </Label>
          </children>
-      </FlowPane>
+      </VBox>
    </bottom>
 </BorderPane>
