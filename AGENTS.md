@@ -30,7 +30,7 @@ Para añadir una pantalla:
 2. Añade su `case` en `navigateToInjection`. Sin él se lanza `IllegalArgumentException`.
 3. Declara el controlador en `fx:controller`.
 
-La mascota seleccionada se pasa con `AppContext.getInstance().put("mascota", ...)`. `DetailsController` y `VisitController` la leen en `initialize()`, así que tiene que estar puesta antes de navegar.
+La mascota seleccionada se pasa con `AppContext.getInstance().put("mascota", ...)`. `DetailsController` la lee en `initialize()`, así que tiene que estar puesta antes de navegar.
 
 ### Datos
 
@@ -57,7 +57,7 @@ Después de cambiar datos sin salir de `MainController`, llama a `actualizarTabl
 - Sin comentarios en el código Java.
 - Lombok limitado a lo visto en clase: `@Data`, `@NoArgsConstructor`, `@AllArgsConstructor` y los `Exclude` indicados. No uses `@Builder` ni `@EqualsAndHashCode(onlyExplicitlyIncluded = true)`.
 - Columnas de tabla con lambdas, `setCellValueFactory((row) -> ...)`, no con `PropertyValueFactory`.
-- Campos con formato restringido mediante `TextFormatter`, como en `RegisterController` y `VisitController`.
+- Campos con formato restringido mediante `TextFormatter`, como en `RegisterController` y `DetailsController`.
 - Fechas en pantalla como `dd/MM/yyyy` e importes con `String.format(Locale.of("es", "ES"), "%,.2f €", importe)`.
 - Prioriza soluciones sencillas, al nivel de lo visto en clase.
 

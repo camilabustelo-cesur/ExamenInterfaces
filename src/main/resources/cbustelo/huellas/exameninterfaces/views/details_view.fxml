@@ -2,9 +2,11 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -59,9 +61,19 @@
             </GridPane>
             <Label styleClass="subtitle" text="Visitas">
                <VBox.margin>
-                  <Insets bottom="8.0" left="16.0" right="16.0" top="16.0" />
+                  <Insets left="16.0" right="16.0" top="16.0" />
                </VBox.margin>
             </Label>
+            <FlowPane styleClass="toolbar-box">
+               <children>
+                  <Label text="Fecha:" />
+                  <DatePicker fx:id="dpFechaVisita" editable="false" prefWidth="170.0" />
+                  <Label text="Motivo:" />
+                  <TextField fx:id="tfMotivo" prefWidth="240.0" />
+                  <Label text="Importe (€):" />
+                  <TextField fx:id="tfImporte" prefWidth="100.0" />
+               </children>
+            </FlowPane>
             <TableView fx:id="tabla" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="cFechaVisita" prefWidth="75.0" sortable="false" text="Fecha de visita" />
@@ -89,7 +101,7 @@
             <FlowPane alignment="CENTER" hgap="20.0" prefHeight="44.0" prefWidth="594.0" styleClass="actions">
                <children>
                   <Button mnemonicParsing="false" onAction="#onNuevaVisita" styleClass="button-accent" text="Nueva visita" />
-                  <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="Cancelar" />
+                  <Button mnemonicParsing="false" onAction="#onBack" styleClass="button-secondary" text="Volver" />
                </children>
             </FlowPane>
             <Label styleClass="text-secondary" text="Camila Bustelo Canobra">

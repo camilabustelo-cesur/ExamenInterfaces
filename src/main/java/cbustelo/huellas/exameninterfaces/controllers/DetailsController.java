@@ -2,14 +2,19 @@ package cbustelo.huellas.exameninterfaces.controllers;
 
 import cbustelo.huellas.exameninterfaces.common.AppContext;
 import cbustelo.huellas.exameninterfaces.common.SceneNavigator;
+import cbustelo.huellas.exameninterfaces.data.VisitaDAO;
 import cbustelo.huellas.exameninterfaces.models.Mascota;
 import cbustelo.huellas.exameninterfaces.models.Visita;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -40,8 +45,19 @@ public class DetailsController {
     private TableColumn<Visita, String> cImporte;
     @FXML
     private Label txtTotal;
+    @FXML
+    private DatePicker dpFechaVisita;
+    @FXML
+    private TextField tfMotivo;
+    @FXML
+    private TextField tfImporte;
 
+    private final VisitaDAO visitaDAO;
     private Mascota mascota;
+
+    public DetailsController(VisitaDAO visitaDAO) {
+        this.visitaDAO = visitaDAO;
+    }
 
     @FXML
     private void initialize() {
@@ -53,6 +69,8 @@ public class DetailsController {
 
         mostrarFicha();
         mostrarVisitas();
+        soloImporte(tfImporte);
+        limpiarFormulario();
     }
 
     private void mostrarFicha() {
@@ -91,7 +109,48 @@ public class DetailsController {
 
     @FXML
     public void onNuevaVisita(ActionEvent actionEvent) {
-        SceneNavigator.navigateToInjection("visit_view.fxml", "Nueva visita");
+        if (hayCamposVacios()) {
+            Alert aviso = new Alert(Alert.AlertType.WARNING);
+            aviso.initOwner(tfMotivo.getScene().getWindow());
+            aviso.setTitle("Nueva visita");
+            aviso.setHeaderText(null);
+            aviso.setContentText("Debes rellenar los campos obligatorios: fecha, motivo e importe");
+            aviso.getDialogPane().getStylesheets().addAll(tfMotivo.getScene().getRoot().getStylesheets());
+            aviso.showAndWait();
+            return;
+        }
+
+        Visita visita = visitaDAO.save(new Visita(
+                null,
+                dpFechaVisita.getValue(),
+                tfMotivo.getText().trim(),
+                new BigDecimal(tfImporte.getText().replace(',', '.')),
+                mascota));
+
+        mostrarVisitas();
+        tabla.scrollTo(visita);
+        limpiarFormulario();
+    }
+
+    private boolean hayCamposVacios() {
+        return dpFechaVisita.getValue() == null
+                || tfMotivo.getText().isBlank()
+                || !tfImporte.getText().matches(".*\\d.*");
+    }
+
+    private void limpiarFormulario() {
+        dpFechaVisita.setValue(LocalDate.now());
+        tfMotivo.clear();
+        tfImporte.clear();
+    }
+
+    private void soloImporte(TextField campo) {
+        campo.setTextFormatter(new TextFormatter<>((cambio) -> {
+            if (cambio.getControlNewText().matches("\\d*([.,]\\d{0,2})?")) {
+                return cambio;
+            }
+            return null;
+        }));
     }
 
     @FXML

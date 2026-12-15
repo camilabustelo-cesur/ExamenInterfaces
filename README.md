@@ -13,7 +13,7 @@ Los datos se guardan **solo en memoria**: al abrir la aplicación se cargan 7 ma
 | H3 | Baja de una mascota, con confirmación | Principal |
 | H5 | Alta de una mascota | Nueva mascota |
 | H6 | Ficha de la mascota con su historial de visitas | Detalles de mascota |
-| H7 | Registro de una visita con fecha, motivo e importe | Nueva visita |
+| H7 | Registro de una visita con fecha, motivo e importe, sin salir de la ficha | Detalles de mascota |
 | H8 | Totales de mascotas, por especie, y total facturado | Principal y detalles |
 
 ### Reglas de los datos
@@ -68,7 +68,6 @@ src/main/
 | `main_view.fxml` | `MainController` |
 | `register_view.fxml` | `RegisterController` |
 | `details_view.fxml` | `DetailsController` |
-| `visit_view.fxml` | `VisitController` |
 
 ## Manual de estilo
 
@@ -83,7 +82,7 @@ src/main/
 | Texto | 14pt |
 | Logo | Máximo 64 px de alto |
 
-Todo está definido en `styles.css`, que cargan las cuatro vistas.
+Todo está definido en `styles.css`, que cargan las tres vistas.
 
 ## Autoría
 

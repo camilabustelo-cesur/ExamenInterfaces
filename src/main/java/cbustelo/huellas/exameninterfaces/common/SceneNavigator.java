@@ -4,7 +4,6 @@ import cbustelo.huellas.exameninterfaces.HelloApplication;
 import cbustelo.huellas.exameninterfaces.controllers.DetailsController;
 import cbustelo.huellas.exameninterfaces.controllers.MainController;
 import cbustelo.huellas.exameninterfaces.controllers.RegisterController;
-import cbustelo.huellas.exameninterfaces.controllers.VisitController;
 import cbustelo.huellas.exameninterfaces.data.MascotaDAO;
 import cbustelo.huellas.exameninterfaces.data.VisitaDAO;
 import javafx.fxml.FXMLLoader;
@@ -38,8 +37,7 @@ public class SceneNavigator {
             switch (fxml) {
                 case "main_view.fxml":     return new MainController(mascotaDAO, visitaDAO);
                 case "register_view.fxml": return new RegisterController(mascotaDAO);
-                case "details_view.fxml":  return new DetailsController();
-                case "visit_view.fxml":    return new VisitController(visitaDAO);
+                case "details_view.fxml":  return new DetailsController(visitaDAO);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });
