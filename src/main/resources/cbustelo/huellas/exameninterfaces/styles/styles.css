@@ -165,6 +165,53 @@
     -fx-border-color: transparent;
 }
 
+/* ---------- Calendario del DatePicker ---------- */
+
+.date-picker > .arrow-button {
+    -fx-background-color: -color-primario;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 5px 5px 0;
+    -fx-cursor: hand;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: white;
+}
+
+.date-picker-popup {
+    -fx-background-color: -color-fondo;
+    -fx-border-color: -color-borde;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -color-primario;
+    -fx-background-insets: 0;
+}
+
+.date-picker-popup > * > .spinner > .label {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup > * > .spinner > .button {
+    -fx-padding: 4px 8px;
+}
+
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+}
+
+.date-picker-popup .day-name-cell,
+.date-picker-popup .week-number-cell {
+    -fx-text-fill: -color-texto-secundario;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: -color-destacado;
+    -fx-text-fill: -color-texto-sobre-destacado;
+}
+
 /* ---------- Tablas ---------- */
 
 .table-view {
